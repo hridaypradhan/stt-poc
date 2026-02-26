@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Speech-to-Text (ElevenLabs)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --muted: #8a90a2;
+      --text: #e6e8ee;
+      --accent: #6ea8fe;
+      --accent-2: #78f2c3;
+      --danger: #ff7a7a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(1200px 800px at 20% 0%, #141824, #0f1115);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    .wrapper {
+      max-width: 880px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: linear-gradient(180deg, #171a21 0%, #12151b 100%);
+      border: 1px solid #232a36;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    h1 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 28px;
+      margin: 0 0 14px;
+    }
+    p.muted { color: var(--muted); margin: 0 0 22px; }
+
+    .controls {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 18px;
+    }
+    .btn {
+      appearance: none; border: 1px solid #2a3242; color: var(--text);
+      background: #1a2030; padding: 10px 14px; border-radius: 12px;
+      cursor: pointer; font-weight: 600; letter-spacing: .01em;
+      transition: transform .04s ease, border-color .2s ease;
+    }
+    .btn:hover { border-color: #3a445a; transform: translateY(-1px); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .btn.rec { background: linear-gradient(180deg, #2a1a1a, #1a1010); border-color: #472323; }
+    .btn.stop { background: linear-gradient(180deg, #1a2a24, #101a15); border-color: #2f4d3f; }
+
+    .file {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #161a24; border: 1px dashed #2a3242; padding: 8px 12px;
+      border-radius: 12px; color: var(--muted);
+    }
+    .file input { border: 0; background: transparent; color: var(--text); }
+
+    .status {
+      display: flex; align-items: center; gap: 10px; min-height: 28px; margin: 8px 0 16px;
+      color: var(--muted);
+    }
+    .spinner {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.08); border-top-color: var(--accent);
+      animation: spin 1s linear infinite; display: none;
+    }
+    .spinner.show { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .transcript {
+      background: #0f131c; border: 1px solid #202837; border-radius: 14px;
+      padding: 16px; min-height: 140px; line-height: 1.6; font-size: 18px;
+      white-space: pre-wrap;
+    }
+
+    .pill {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 6px 10px; border-radius: 999px;
+      background: #151a24; border: 1px solid #253046; color: var(--muted);
+      font-size: 12px;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+    .pill.live .dot { background: var(--accent-2); }
+    .error { color: var(--danger); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <h1>Speech-to-Text</h1>
+      <p class="muted">Record your voice or upload an audio file. Transcription is done with ElevenLabs STT.</p>
+
+      <div class="controls">
+        <button class="btn rec" id="recBtn">🎙️ Record</button>
+        <button class="btn stop" id="stopBtn" disabled>⏹️ Stop</button>
+
+        <label class="file">
+          <span>📁 Upload</span>
+          <input id="fileInput" type="file" accept="audio/wav,audio/*" />
+        </label>
+
+        <span id="livePill" class="pill"><span class="dot"></span> idle</span>
+      </div>
+
+      <div class="status">
+        <div id="spinner" class="spinner"></div>
+        <div id="statusText">Ready</div>
+      </div>
+
+      <div id="transcript" class="transcript"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
